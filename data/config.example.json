@@ -1,0 +1,62 @@
+{
+  "_comment": "MODELO de regras. Rode 'python configurar.py' para ajustar sem editar isto a mao, OU copie para config.json e edite. Cada pessoa define suas preferencias aqui.",
+
+  "regras": {
+    "_doc_bolsa_minima": "Valor minimo de bolsa/salario em R$. Vagas que informam MENOS que isso sao descartadas.",
+    "bolsa_minima": 1500,
+
+    "_doc_exigir_vr": "Se true, da peso a vagas com vale-refeicao/alimentacao.",
+    "exigir_vr": true,
+
+    "_doc_modalidades": "Modalidades aceitas: hybrid, remote, on-site.",
+    "modalidades_aceitas": ["hybrid", "remote"],
+
+    "_doc_nao_informado": "Como tratar quando a vaga nao informa bolsa/VR (muito comum no Gupy).",
+    "incluir_bolsa_nao_informada": true,
+    "incluir_vr_nao_informado": true,
+
+    "_doc_estados": "Estados aceitos (nome completo, ex.: Sao Paulo, Rio de Janeiro). Deixe [] para qualquer estado.",
+    "estados_aceitos": ["São Paulo"],
+    "aceitar_remoto_qualquer_estado": true,
+
+    "_doc_recencia": "Idade maxima da vaga, em dias, para entrar no radar.",
+    "max_dias_desde_publicacao": 45
+  },
+
+  "busca": {
+    "_doc_termos": "Palavras buscadas no Gupy. Coloque as da SUA area (ex.: 'enfermagem', 'marketing', 'financeiro', 'logistica').",
+    "termos": ["desenvolvedor", "backend", "python", "dados", "estágio tecnologia"],
+
+    "_doc_job_type": "Tipo de vaga: vacancy_type_internship (estagio), vacancy_type_effective (efetivo/CLT), vacancy_type_trainee (trainee), vacancy_type_apprentice (aprendiz).",
+    "job_type": "vacancy_type_internship",
+
+    "limite_por_termo": 30,
+    "ordenar_por": "publishedDate"
+  },
+
+  "score": {
+    "_doc": "Pesos da pontuacao. Vagas abaixo de 'score_minimo_para_notificar' nao aparecem.",
+    "peso_keyword_match": 3,
+    "peso_modalidade_hibrido": 5,
+    "peso_modalidade_remoto": 4,
+    "peso_bolsa_ok": 6,
+    "peso_vr_ok": 2,
+    "peso_recencia_dias": 0.3,
+    "score_minimo_para_notificar": 8
+  },
+
+  "termos_vr": ["vale refeição", "vale-refeição", "vale alimentação", "vale-alimentação", "refeição", "alimentação", "ifood", "flash benefícios", "caju"],
+
+  "_doc_tech_exclusao": "Estes dois ajustam a RELEVANCIA. 'termos_tech_obrigatorio' = assuntos que a vaga precisa citar; 'termos_excluir' = areas a evitar no TITULO. Troque pelos da sua area.",
+  "termos_tech_obrigatorio": [
+    "desenvolv", "programa", "software", "sistemas", "python", "java", "javascript",
+    "backend", "fullstack", "api", "sql", "dados", "automação", "ti ",
+    "tecnologia da informação", "inteligência artificial", "computação", "web"
+  ],
+  "termos_excluir": [],
+
+  "notificacao": {
+    "ativar_toast_windows": true,
+    "max_por_execucao": 5
+  }
+}

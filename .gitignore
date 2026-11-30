@@ -1,0 +1,16 @@
+# Dados pessoais e estado — NAO versionar
+data/profile.json
+data/config.json
+data/seen.json
+data/fila.json
+
+# Saidas geradas
+out/curriculos/
+out/painel.html
+out/radar.log
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/

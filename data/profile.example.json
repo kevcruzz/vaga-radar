@@ -1,0 +1,65 @@
+{
+  "_comment": "MODELO de perfil. Copie para profile.json e preencha com os SEUS dados. O gerador de curriculo so usa o que estiver aqui — nunca inventa nada.",
+  "nome": "Seu Nome",
+  "titulo": "Sua Area — ex.: Desenvolvedor Backend",
+  "local": "Sua Cidade, UF",
+  "telefone": "(00) 00000-0000",
+  "email": "seu.email@exemplo.com",
+  "github": "github.com/seuusuario",
+  "linkedin": "linkedin.com/in/seuusuario",
+  "resumo_base": "Escreva aqui 2-3 frases de resumo profissional, com suas areas de atuacao reais.",
+
+  "skills": {
+    "linguagens": ["Ex.: Python", "SQL"],
+    "backend_apis": ["Ex.: FastAPI", "APIs RESTful"],
+    "bancos": ["Ex.: PostgreSQL"],
+    "ia_generativa": [],
+    "dados_analise": ["Ex.: Pandas", "Power BI"],
+    "ferramentas": ["Git", "GitHub"],
+    "em_desenvolvimento": []
+  },
+
+  "palavras_chave_reais": [
+    "python", "sql", "api", "backend", "dados", "git", "estágio",
+    "desenvolvimento", "programação", "sistemas"
+  ],
+
+  "experiencias": [
+    {
+      "cargo": "Ex.: Estagiario em X",
+      "empresa": "Empresa",
+      "local": "Cidade, UF",
+      "periodo": "2024 — atual",
+      "bullets": [
+        "Descreva uma entrega real, com ferramenta e resultado.",
+        "Outra atividade concreta."
+      ],
+      "tags": ["python", "dados", "api"]
+    }
+  ],
+
+  "projetos": [
+    {
+      "nome": "Nome do projeto",
+      "stack": "Tech1 • Tech2",
+      "descricao": "O que faz e o que voce construiu.",
+      "tags": ["python", "api"]
+    }
+  ],
+
+  "formacao": [
+    {
+      "curso": "Seu curso",
+      "instituicao": "Sua instituicao",
+      "status": "Ex.: 4º semestre — em curso"
+    }
+  ],
+
+  "certificacoes": [],
+
+  "cursos_aceitos_estagio": [
+    "engenharia de software", "ciência da computação", "sistemas de informação",
+    "análise e desenvolvimento de sistemas", "engenharia da computação",
+    "tecnologia da informação", "ciência de dados"
+  ]
+}
