@@ -1,4 +1,4 @@
-# Radar de Estágios — Tecnologia
+# Radar de Vagas
 
 Robô que roda no seu Windows, busca **vagas de estágio em tecnologia no Gupy**,
 filtra pelas suas regras, gera um **currículo ATS ajustado por vaga** (só com o que
