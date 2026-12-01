@@ -27,8 +27,8 @@
     "_doc_termos": "Palavras buscadas no Gupy. Coloque as da SUA area (ex.: 'enfermagem', 'marketing', 'financeiro', 'logistica').",
     "termos": ["desenvolvedor", "backend", "python", "dados", "estágio tecnologia"],
 
-    "_doc_job_type": "Tipo de vaga: vacancy_type_internship (estagio), vacancy_type_effective (efetivo/CLT), vacancy_type_trainee (trainee), vacancy_type_apprentice (aprendiz).",
-    "job_type": "vacancy_type_internship",
+    "_doc_niveis": "Niveis que o radar busca (marque os seus). Opcoes: vacancy_type_internship (estagio), vacancy_type_trainee (trainee), vacancy_type_apprentice (aprendiz), vacancy_type_effective (efetivo/CLT). Com 'effective', aplica-se o filtro de senioridade abaixo para trazer so vagas de entrada.",
+    "niveis": ["vacancy_type_internship"],
 
     "limite_por_termo": 30,
     "ordenar_por": "publishedDate"
@@ -54,6 +54,12 @@
     "tecnologia da informação", "inteligência artificial", "computação", "web"
   ],
   "termos_excluir": [],
+
+  "_doc_excluir_duro": "Palavras que, se aparecerem no TITULO, descartam a vaga SEMPRE (mesmo que o titulo tenha termo tecnico). Util para cortar falsos positivos como 'desenvolvedor de negocios' (vendas) ou 'professor'.",
+  "termos_excluir_duro": [],
+
+  "_doc_senioridade": "Quando 'vacancy_type_effective' esta nos niveis, vagas cujo TITULO contem estas palavras sao descartadas (para sobrar so junior/entrada).",
+  "senioridade_excluir": ["senior", "sr.", " sr ", "pleno", " pl ", "especialista", "lead", "principal", "coordenador", "gerente", "diretor", "staff", "iii"],
 
   "notificacao": {
     "ativar_toast_windows": true,

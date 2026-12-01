@@ -76,11 +76,18 @@ def main():
         "python, backend, dados / enfermagem, ux, marketing",
     )
     tipos = {
-        "1": "vacancy_type_internship", "2": "vacancy_type_effective",
-        "3": "vacancy_type_trainee", "4": "vacancy_type_apprentice",
+        "1": "vacancy_type_internship", "2": "vacancy_type_trainee",
+        "3": "vacancy_type_effective", "4": "vacancy_type_apprentice",
     }
-    print("\nTipo de vaga: [1] Estagio  [2] Efetivo/CLT  [3] Trainee  [4] Aprendiz")
-    b["job_type"] = perg_opcoes("Tipo de vaga", b["job_type"], tipos)
+    atual_niveis = b.get("niveis") or ([b["job_type"]] if b.get("job_type") else ["vacancy_type_internship"])
+    atual_num = ",".join(k for k, v in tipos.items() if v in atual_niveis) or "1"
+    print("\nNiveis (pode marcar varios): [1] Estagio  [2] Trainee  [3] Efetivo/Junior  [4] Aprendiz")
+    r = pergunta("Quais niveis buscar? separe por virgula (ex.: 1,2,3)", atual_num)
+    escolhidos = [tipos[k.strip()] for k in r.split(",") if k.strip() in tipos]
+    b["niveis"] = escolhidos or atual_niveis
+    b.pop("job_type", None)
+    if "vacancy_type_effective" in b["niveis"]:
+        print("  (Efetivo marcado: vou filtrar para trazer so vagas junior/entrada.)")
 
     print("\n--- ONDE E COMO ---")
     r["estados_aceitos"] = perg_lista(

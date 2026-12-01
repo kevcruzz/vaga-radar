@@ -2,6 +2,17 @@ import re
 import unicodedata
 from datetime import datetime, timezone
 
+SENIORIDADE_PADRAO = ["senior", "sr.", " sr ", "pleno", " pl ", "especialista", "lead",
+                      "principal", "coordenador", "gerente", "diretor", "staff", "iii"]
+
+NIVEL_LABEL = {
+    "vacancy_type_internship": "Estágio",
+    "vacancy_type_trainee": "Trainee",
+    "vacancy_type_effective": "Efetivo/Júnior",
+    "vacancy_type_apprentice": "Aprendiz",
+    "vacancy_type_temporary": "Temporário",
+}
+
 
 def norm(s):
     if not s:
@@ -110,12 +121,19 @@ def avaliar(raw, cfg, profile):
     tipo = raw.get("type", "")
     dias = dias_desde(raw.get("publishedDate", ""))
 
-    job_type = cfg.get("busca", {}).get("job_type", "vacancy_type_internship")
-    if tipo != job_type:
+    niveis = cfg.get("busca", {}).get("niveis") or [cfg.get("busca", {}).get("job_type", "vacancy_type_internship")]
+    if tipo not in niveis:
         return None
     if dias > regras.get("max_dias_desde_publicacao", 60):
         return None
 
+    if tipo == "vacancy_type_effective":
+        senior = cfg.get("senioridade_excluir", SENIORIDADE_PADRAO)
+        if any(norm(t) in f" {nome_n} " for t in senior):
+            return None
+
+    if matches(nome_n, cfg.get("termos_excluir_duro", [])):
+        return None
     excl = matches(nome_n, cfg.get("termos_excluir", []))
     tech_titulo = matches(nome_n, cfg["termos_tech_obrigatorio"])
     if excl and not tech_titulo:
@@ -168,6 +186,7 @@ def avaliar(raw, cfg, profile):
         "id": raw.get("id"),
         "titulo": nome,
         "empresa": raw.get("careerPageName", ""),
+        "nivel": NIVEL_LABEL.get(tipo, "Vaga"),
         "cidade": raw.get("city", ""),
         "estado": estado,
         "modalidade": {"hybrid": "Hibrido", "remote": "Remoto", "on-site": "Presencial"}.get(wp, wp),

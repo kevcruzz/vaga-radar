@@ -145,6 +145,7 @@ def montar_painel(fila, profile):
             </div>
           </div>
           <div class="chips">
+            <span class="chip nivel">{html.escape(v.get('nivel', 'Vaga'))}</span>
             <span class="chip">Bolsa: {html.escape(v['bolsa_rotulo'])}</span>
             <span class="chip">{vr}</span>
             <span class="chip">Publicada {html.escape(v['publicada_em'])} ({v['dias']}d)</span>
@@ -183,6 +184,7 @@ def montar_painel(fila, profile):
   .sub{{color:#9aa3b2;font-size:13px}}
   .chips{{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}}
   .chip{{background:#1f2433;border:1px solid #2d3346;color:#c7cdda;font-size:12px;border-radius:999px;padding:3px 10px}}
+  .chip.nivel{{background:#15314f;border-color:#2b6cff;color:#8fc0ff;font-weight:600}}
   .flag{{background:#3a2a12;border:1px solid #6b4e1f;color:#f0c475;font-size:12px;border-radius:999px;padding:3px 10px}}
   .kw{{font-size:12.5px;color:#aeb6c6;margin:6px 0 12px}}
   .actions{{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px}}
